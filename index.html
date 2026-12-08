@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adam Anshasi &middot; UConn Engineering Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="visitor-mode">
+  <!-- Top Navigation Bar -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1.5" y="1.5" width="33" height="33" rx="6" stroke="currentColor" stroke-width="2" />
+            <path d="M9 11V20.5C9 24.09 11.91 27 15.5 27H20.5C24.09 27 27 24.09 27 20.5V11" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" />
+            <path d="M14 11V19.5C14 21.157 15.343 22.5 17 22.5H19C20.657 22.5 22 21.157 22 19.5V11" stroke="#E4002B" stroke-width="2" stroke-linecap="square" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">UConn Engineering</span>
+          <span class="brand-sub">Engineering Portfolio</span>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Primary sections">
+        <button class="nav-tab active" data-scroll="top" type="button">
+          <span class="nav-dot"></span>
+          Projects
+        </button>
+        <button class="nav-tab" data-scroll="section-skills" type="button">
+          <span class="nav-dot"></span>
+          Skills
+        </button>
+        <button class="nav-tab" data-scroll="section-classes" type="button">
+          <span class="nav-dot"></span>
+          Classes
+        </button>
+        <button class="nav-tab" data-scroll="section-clubs" type="button">
+          <span class="nav-dot"></span>
+          Clubs
+        </button>
+        <button class="nav-tab" data-scroll="section-work" type="button">
+          <span class="nav-dot"></span>
+          Work
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn btn-ghost btn-sm" id="btn-preview-mode" type="button" title="Toggle clean portfolio preview for sharing or screenshots">
+          <span class="icon-eye" aria-hidden="true">&#9673;</span>
+          <span id="preview-mode-label">Edit Mode</span>
+        </button>
+        <button class="btn btn-ghost btn-sm" id="btn-theme" type="button" title="Toggle Blueprint Dark Mode">
+          <span id="theme-icon" aria-hidden="true">&#9790;</span>
+          <span class="hide-sm">Theme</span>
+        </button>
+        <button class="btn btn-ghost btn-sm edit-only" id="btn-data-modal" type="button" title="Export, import, or reset data">
+          Data
+        </button>
+        <button class="btn btn-accent btn-sm edit-only" id="btn-new-project-top" type="button">
+          + New Project
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero / Student Profile Banner -->
+  <section class="hero" aria-label="Student Profile">
+    <div class="hero-grid-overlay" aria-hidden="true"></div>
+    <div class="container hero-content">
+      <div class="hero-left">
+        <div class="uconn-pill">
+          <span class="pill-dot"></span>
+          <span>UNIVERSITY OF CONNECTICUT &middot; COLLEGE OF ENGINEERING</span>
+        </div>
+        <div class="profile-header">
+          <div class="avatar-box" id="profile-initials">AA</div>
+          <div>
+            <h1 id="profile-name">Adam Anshasi</h1>
+            <p class="profile-headline" id="profile-headline">
+              B.S. Mechanical Engineering &middot; May 2030 &middot; Storrs, CT
+            </p>
+          </div>
+        </div>
+        <p class="profile-bio" id="profile-bio">
+          Bachelor of Science, Mechanical Engineering student at the University of Connecticut (May 2030). EV Powertrain Team Member at Formula SAE and Customer Support Analyst at UConn IT &ndash; SLE.
+        </p>
+        <div class="profile-links" id="profile-links">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="telemetry-card">
+          <div class="telemetry-header">
+            <span class="mono-label">PORTFOLIO OVERVIEW</span>
+            <button class="btn btn-xs btn-outline-light edit-only" id="btn-edit-profile" type="button">
+              Edit Profile
+            </button>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-value" id="stat-projects">0</span>
+              <span class="stat-label">Projects</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="stat-skills-count">0</span>
+              <span class="stat-label">Skills Listed</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="stat-classes-count">0</span>
+              <span class="stat-label">Classes</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="stat-work-count">0</span>
+              <span class="stat-label">Work &amp; Clubs</span>
+            </div>
+          </div>
+          <div class="telemetry-footer">
+            <span id="profile-honors">Green Brook, NJ &middot; (908) 636-1964</span>
+            <button class="link-light" id="btn-print-portfolio" type="button">Print / Save PDF &nearr;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="container main-workspace">
+    <section id="view-portfolio" class="view-panel active" aria-label="Engineering Portfolio">
+      <div class="section-heading-row">
+        <div>
+          <span class="mono-label">ENGINEERING PROJECTS</span>
+          <h2 class="section-title">Projects</h2>
+        </div>
+        <div class="toolbar-right edit-only">
+          <button class="btn btn-outline btn-sm" id="btn-new-section" type="button">+ New Section</button>
+          <button class="btn btn-primary btn-sm" id="btn-add-project" type="button">+ Add Project</button>
+        </div>
+      </div>
+
+      <!-- Search + Status -->
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <div class="search-wrap">
+            <input
+              type="search"
+              id="project-search"
+              class="input"
+              placeholder="Search projects, tools, or keywords..."
+              aria-label="Search projects"
+            />
+          </div>
+          <select id="project-status-filter" class="select" aria-label="Filter by status">
+            <option value="All">All Statuses</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+            <option value="Planned">Planned</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- User-Created Sections Strip (always includes "All Projects") -->
+      <div class="sections-bar" id="sections-bar" aria-label="Project sections">
+        <!-- Populated dynamically: All Projects + custom sections -->
+      </div>
+
+      <!-- Active Section Header & Folders Browser -->
+      <div id="section-browser" class="section-browser hidden">
+        <div class="section-browser-head">
+          <div class="breadcrumb-row" id="section-breadcrumb"></div>
+          <div class="section-browser-actions edit-only" id="section-browser-actions">
+            <button class="btn btn-outline btn-xs" id="btn-rename-section" type="button">Rename Section</button>
+            <button class="btn btn-danger-outline btn-xs" id="btn-delete-section" type="button">Delete Section</button>
+            <button class="btn btn-primary btn-xs" id="btn-new-folder" type="button">+ New Folder</button>
+          </div>
+        </div>
+
+        <div id="folders-grid" class="folders-grid">
+          <!-- Folder cards injected here when viewing a section -->
+        </div>
+      </div>
+
+      <div id="projects-grid" class="projects-grid">
+        <!-- Project cards injected by JS -->
+      </div>
+      <div id="projects-empty" class="empty-state hidden">
+        <h3>No projects found</h3>
+        <p class="edit-only">Add a project here, create a new section, or switch back to All Projects.</p>
+        <p class="visitor-only">No projects match this selection. Switch back to All Projects or clear the search filter.</p>
+        <div class="empty-actions">
+          <button class="btn btn-outline" id="btn-empty-all-projects" type="button">Switch to All Projects</button>
+          <button class="btn btn-primary edit-only" id="btn-empty-add-project" type="button">+ Add Project</button>
+        </div>
+      </div>
+
+      <!-- SECTION: SKILLS -->
+      <section id="section-skills" class="resume-section" aria-label="Skills">
+        <div class="section-heading-row">
+          <div>
+            <span class="mono-label">TECHNICAL &amp; SOFT SKILLS</span>
+            <h2 class="section-title">Skills</h2>
+          </div>
+          <button class="btn btn-outline btn-sm edit-only" id="btn-edit-skills" type="button">
+            Edit Skills
+          </button>
+        </div>
+        <div id="resume-skills-grid" class="resume-skills-grid">
+          <!-- Populated dynamically from state.resumeSkills -->
+        </div>
+      </section>
+
+      <!-- SECTION: APPLICABLE CLASSES -->
+      <section id="section-classes" class="resume-section" aria-label="Applicable Classes">
+        <div class="section-heading-row">
+          <div>
+            <span class="mono-label">UNIVERSITY OF CONNECTICUT &middot; EDUCATION</span>
+            <h2 class="section-title">Applicable Classes</h2>
+          </div>
+          <button class="btn btn-outline btn-sm edit-only" id="btn-edit-classes" type="button">
+            Edit Classes
+          </button>
+        </div>
+        <div class="card panel-card classes-panel">
+          <div class="education-banner" id="education-banner">
+            <!-- Populated dynamically -->
+          </div>
+          <div id="classes-grid" class="classes-grid">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: CLUBS & ORGANIZATIONS -->
+      <section id="section-clubs" class="resume-section" aria-label="Clubs and Organizations">
+        <div class="section-heading-row">
+          <div>
+            <span class="mono-label">CAMPUS &amp; ENGINEERING ORGANIZATIONS</span>
+            <h2 class="section-title">Clubs</h2>
+          </div>
+          <button class="btn btn-primary btn-sm edit-only" id="btn-add-club" type="button">
+            + Add Club
+          </button>
+        </div>
+        <div id="clubs-list" class="work-list">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- SECTION: WORK EXPERIENCE -->
+      <section id="section-work" class="resume-section" aria-label="Work Experience">
+        <div class="section-heading-row">
+          <div>
+            <span class="mono-label">EMPLOYMENT &amp; TECHNICAL ROLES</span>
+            <h2 class="section-title">Work Experience</h2>
+          </div>
+          <div class="toolbar-right">
+            <div class="filter-pills" id="work-filters" role="group" aria-label="Filter work experience by type">
+              <button class="chip active" data-work-type="All" type="button">All</button>
+              <button class="chip" data-work-type="Engineering & Technical" type="button">Technical</button>
+              <button class="chip" data-work-type="Work Experience" type="button">General Work</button>
+            </div>
+            <button class="btn btn-primary btn-sm edit-only" id="btn-add-work" type="button">
+              + Add Work
+            </button>
+          </div>
+        </div>
+        <div id="work-list" class="work-list">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- MODAL: PROJECT DETAIL -->
+  <div class="modal-backdrop hidden" id="modal-project-detail" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div>
+          <span class="mono-label" id="detail-course">Formula SAE</span>
+          <h2 id="detail-title">Project Title</h2>
+        </div>
+        <button class="btn-icon" data-close="modal-project-detail" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="detail-body"></div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost visitor-only" data-close="modal-project-detail" type="button">Close</button>
+        <div class="spacer"></div>
+        <button class="btn btn-danger-outline edit-only" id="detail-delete-btn" type="button">Delete</button>
+        <button class="btn btn-primary edit-only" id="detail-edit-btn" type="button">Edit Project</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT PROJECT -->
+  <div class="modal-backdrop hidden" id="modal-project-form" role="dialog" aria-modal="true" aria-labelledby="project-form-heading">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h2 id="project-form-heading">New Engineering Project</h2>
+        <button class="btn-icon" data-close="modal-project-form" type="button" aria-label="Close">&times;</button>
+      </div>
+      <form id="project-form">
+        <input type="hidden" id="pf-id" />
+        <div class="modal-body form-grid">
+          <div class="form-group span-2">
+            <label for="pf-title">Project Title *</label>
+            <input type="text" id="pf-title" class="input" required placeholder="e.g., EV Motor Mount Design &amp; Ansys Stress Testing" />
+          </div>
+
+          <div class="form-group">
+            <label for="pf-section">Section</label>
+            <select id="pf-section" class="select"></select>
+          </div>
+
+          <div class="form-group">
+            <label for="pf-folder">Folder (inside Section)</label>
+            <select id="pf-folder" class="select"></select>
+          </div>
+
+          <div class="form-group">
+            <label for="pf-status">Status *</label>
+            <select id="pf-status" class="select" required>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+              <option value="Planned">Planned</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="pf-diagram">Visual Theme / Blueprint Graphic</label>
+            <select id="pf-diagram" class="select">
+              <option value="mechanical">Mechanical / CAD Assembly</option>
+              <option value="circuit">Embedded / PCB Schematic</option>
+              <option value="aero">Fluid / Aero Simulation</option>
+              <option value="software">Systems / Software Architecture</option>
+              <option value="bio">Biomedical / Structural Mesh</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="pf-course">Course / Club / Context</label>
+            <input type="text" id="pf-course" class="input" placeholder="e.g., Formula SAE" />
+          </div>
+
+          <div class="form-group">
+            <label for="pf-term">Semester / Date</label>
+            <input type="text" id="pf-term" class="input" placeholder="e.g., September 2026 – PRESENT" />
+          </div>
+
+          <div class="form-group span-2">
+            <label for="pf-role">Your Role</label>
+            <input type="text" id="pf-role" class="input" placeholder="e.g., EV Powertrain Team Member" />
+          </div>
+
+          <div class="form-group span-2">
+            <label for="pf-image">Optional Project Photo / Render Upload</label>
+            <div class="upload-row">
+              <input type="file" id="pf-image" accept="image/*" class="input" />
+              <button type="button" class="btn btn-sm btn-ghost" id="pf-clear-image">Use Blueprint SVG</button>
+            </div>
+            <input type="hidden" id="pf-image-data" />
+          </div>
+
+          <div class="form-group span-2">
+            <label for="pf-summary">Problem Statement &amp; Engineering Summary *</label>
+            <textarea id="pf-summary" class="textarea" rows="3" required placeholder="Describe the engineering objective, constraints, methodology, and measurable outcomes..."></textarea>
+          </div>
+
+          <div class="form-group span-2">
+            <label for="pf-specs">Key Highlights / Specs (comma-separated)</label>
+            <input type="text" id="pf-specs" class="input" placeholder="e.g., SolidWorks CAD, Ansys Stress Analysis" />
+          </div>
+
+          <div class="form-group span-2">
+            <label for="pf-skills">Tools, Languages &amp; Methods (comma-separated)</label>
+            <input type="text" id="pf-skills" class="input" placeholder="SolidWorks, Onshape, Ansys" />
+          </div>
+
+          <div class="form-group">
+            <label for="pf-repo">GitHub / CAD / Demo URL</label>
+            <input type="url" id="pf-repo" class="input" placeholder="https://github.com/..." />
+          </div>
+
+          <div class="form-group">
+            <label for="pf-report">Report / Paper URL</label>
+            <input type="url" id="pf-report" class="input" placeholder="https://..." />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-ghost" data-close="modal-project-form" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CREATE / RENAME SECTION OR FOLDER -->
+  <div class="modal-backdrop hidden" id="modal-container-form" role="dialog" aria-modal="true" aria-labelledby="container-modal-heading">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="container-modal-heading">New Section</h2>
+        <button class="btn-icon" data-close="modal-container-form" type="button" aria-label="Close">&times;</button>
+      </div>
+      <form id="container-form">
+        <input type="hidden" id="cf-kind" />
+        <input type="hidden" id="cf-id" />
+        <input type="hidden" id="cf-parent-section" />
+        <div class="modal-body stack-md">
+          <div class="form-group">
+            <label for="cf-name" id="cf-name-label">Section Name *</label>
+            <input type="text" id="cf-name" class="input" required placeholder="e.g., Formula SAE, Class Projects, Personal..." />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-ghost" data-close="modal-container-form" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT SKILLS -->
+  <div class="modal-backdrop hidden" id="modal-skills-form" role="dialog" aria-modal="true" aria-labelledby="skills-modal-heading">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="skills-modal-heading">Edit Skills</h2>
+        <button class="btn-icon" data-close="modal-skills-form" type="button" aria-label="Close">&times;</button>
+      </div>
+      <form id="skills-form">
+        <div class="modal-body stack-md">
+          <div class="form-group">
+            <label for="sk-cad">CAD &amp; FEA Software (comma-separated)</label>
+            <input type="text" id="sk-cad" class="input" placeholder="SolidWorks, Onshape, Ansys" />
+          </div>
+          <div class="form-group">
+            <label for="sk-hardware">Tools &amp; Hardware (comma-separated)</label>
+            <input type="text" id="sk-hardware" class="input" placeholder="Circuit Soldering, Component-Level Electronics Repair, Power Tools, Hardware Repair" />
+          </div>
+          <div class="form-group">
+            <label for="sk-soft">Office &amp; Soft Skills (comma-separated)</label>
+            <textarea id="sk-soft" class="textarea" rows="3"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-ghost" data-close="modal-skills-form" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save Skills</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT APPLICABLE CLASSES -->
+  <div class="modal-backdrop hidden" id="modal-classes-form" role="dialog" aria-modal="true" aria-labelledby="classes-modal-heading">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="classes-modal-heading">Edit Applicable Classes</h2>
+        <button class="btn-icon" data-close="modal-classes-form" type="button" aria-label="Close">&times;</button>
+      </div>
+      <form id="classes-form">
+        <div class="modal-body stack-md">
+          <div class="form-group">
+            <label for="cl-list">Related Courses (one per line or comma-separated)</label>
+            <textarea id="cl-list" class="textarea" rows="6"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-ghost" data-close="modal-classes-form" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save Classes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT WORK OR CLUB -->
+  <div class="modal-backdrop hidden" id="modal-work-form" role="dialog" aria-modal="true" aria-labelledby="work-modal-heading">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h2 id="work-modal-heading">Add Experience</h2>
+        <button class="btn-icon" data-close="modal-work-form" type="button" aria-label="Close">&times;</button>
+      </div>
+      <form id="work-form">
+        <input type="hidden" id="wf-id" />
+        <input type="hidden" id="wf-target" value="work" />
+        <div class="modal-body form-grid">
+          <div class="form-group">
+            <label for="wf-org">Organization / Company *</label>
+            <input type="text" id="wf-org" class="input" required placeholder="e.g., Formula SAE" />
+          </div>
+          <div class="form-group">
+            <label for="wf-role">Role / Title *</label>
+            <input type="text" id="wf-role" class="input" required placeholder="e.g., EV Powertrain Team Member" />
+          </div>
+          <div class="form-group" id="wf-category-group">
+            <label for="wf-category">Experience Type *</label>
+            <select id="wf-category" class="select" required>
+              <option value="Engineering & Technical">Engineering &amp; Technical</option>
+              <option value="Work Experience">Work Experience</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="wf-location">Location</label>
+            <input type="text" id="wf-location" class="input" placeholder="e.g., Storrs, CT" />
+          </div>
+          <div class="form-group span-2">
+            <label for="wf-dates">Dates</label>
+            <input type="text" id="wf-dates" class="input" placeholder="e.g., September 2026 – PRESENT" />
+          </div>
+          <div class="form-group span-2">
+            <label for="wf-bullets">Key Responsibilities &amp; Accomplishments (one bullet per line; indent sub-bullets with "- ")</label>
+            <textarea id="wf-bullets" class="textarea" rows="6"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-danger-outline hidden" id="wf-delete-btn" type="button">Delete</button>
+          <div class="spacer"></div>
+          <button class="btn btn-ghost" data-close="modal-work-form" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT PROFILE -->
+  <div class="modal-backdrop hidden" id="modal-profile" role="dialog" aria-modal="true" aria-labelledby="profile-modal-heading">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="profile-modal-heading">Edit UConn Engineering Profile</h2>
+        <button class="btn-icon" data-close="modal-profile" type="button" aria-label="Close">&times;</button>
+      </div>
+      <form id="profile-form">
+        <div class="modal-body form-grid">
+          <div class="form-group">
+            <label for="pr-name">Full Name *</label>
+            <input type="text" id="pr-name" class="input" required />
+          </div>
+          <div class="form-group">
+            <label for="pr-major">Engineering Major *</label>
+            <input type="text" id="pr-major" class="input" list="uconn-majors" required />
+            <datalist id="uconn-majors">
+              <option value="B.S. Mechanical Engineering"></option>
+              <option value="B.S. Computer Science & Engineering"></option>
+              <option value="B.S. Electrical Engineering"></option>
+              <option value="B.S. Biomedical Engineering"></option>
+              <option value="B.S. Civil Engineering"></option>
+              <option value="B.S. Chemical Engineering"></option>
+              <option value="B.S. Materials Science & Engineering"></option>
+              <option value="B.S. Environmental Engineering"></option>
+              <option value="B.S. Robotics Engineering"></option>
+            </datalist>
+          </div>
+          <div class="form-group">
+            <label for="pr-grad">Graduation &amp; Campus</label>
+            <input type="text" id="pr-grad" class="input" placeholder="May 2030 · Storrs, CT" />
+          </div>
+          <div class="form-group">
+            <label for="pr-honors">Location / Phone / Standing</label>
+            <input type="text" id="pr-honors" class="input" placeholder="Green Brook, NJ · (908) 636-1964" />
+          </div>
+          <div class="form-group span-2">
+            <label for="pr-bio">Engineering Bio</label>
+            <textarea id="pr-bio" class="textarea" rows="3"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="pr-email">UConn Email</label>
+            <input type="email" id="pr-email" class="input" placeholder="zij25005@uconn.edu" />
+          </div>
+          <div class="form-group">
+            <label for="pr-github">GitHub URL</label>
+            <input type="url" id="pr-github" class="input" placeholder="https://github.com/username" />
+          </div>
+          <div class="form-group span-2">
+            <label for="pr-linkedin">LinkedIn URL</label>
+            <input type="url" id="pr-linkedin" class="input" placeholder="https://linkedin.com/in/username" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-ghost" data-close="modal-profile" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: DATA BACKUP / IMPORT / RESET -->
+  <div class="modal-backdrop hidden" id="modal-data" role="dialog" aria-modal="true" aria-labelledby="data-modal-heading">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="data-modal-heading">Portfolio Data &amp; Backup</h2>
+        <button class="btn-icon" data-close="modal-data" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body stack-md">
+        <p class="muted-text">
+          All projects, sections, folders, skills, classes, clubs, work experience, and profile details are automatically saved in your browser's local storage. To bake your edits into the public website, export JSON below and paste it into the <code>#portfolio-default-data</code> block in <code>index.html</code>.
+        </p>
+        <div class="data-actions-grid">
+          <button class="btn btn-primary" id="btn-export-json" type="button">Export Portfolio JSON</button>
+          <label class="btn btn-outline file-label">
+            Import JSON Backup
+            <input type="file" id="input-import-json" accept="application/json" hidden />
+          </label>
+          <button class="btn btn-ghost" id="btn-reset-sample" type="button">Restore Resume Data</button>
+          <button class="btn btn-danger-outline" id="btn-clear-all" type="button">Start Blank Portfolio</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-close="modal-data" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Hardcoded Default Portfolio Data (visitors see this immediately on load) -->
+  <script id="portfolio-default-data" type="application/json">
+{
+  "profile": {
+    "name": "Adam Anshasi",
+    "major": "B.S. Mechanical Engineering",
+    "grad": "May 2030 · Storrs, CT",
+    "honors": "Green Brook, NJ · (908) 636-1964",
+    "bio": "Bachelor of Science, Mechanical Engineering student at the University of Connecticut (May 2030). EV Powertrain Team Member at Formula SAE and Customer Support Analyst at UConn IT – SLE.",
+    "email": "zij25005@uconn.edu",
+    "github": "",
+    "linkedin": ""
+  },
+  "projectSections": [],
+  "projectFolders": [],
+  "projects": [
+    {
+      "id": "proj-fsae-encasings",
+      "title": "EV Electrical 3D-Printed Encasings & Accumulator LV-Bridge",
+      "sectionId": "",
+      "folderId": "",
+      "status": "In Progress",
+      "course": "Formula SAE",
+      "term": "September 2026 – PRESENT",
+      "role": "EV Powertrain Team Member",
+      "diagram": "circuit",
+      "imageData": "",
+      "summary": "Utilized SolidWorks to design 3D printed encasings and structures for EV Electrical, including an ST-Link Encasing and Lid and an LV-Bridge for the Accumulator carrying LV cables over HV.",
+      "specs": ["ST-Link Encasing and Lid", "LV-Bridge for Accumulator", "3D Printed"],
+      "skills": ["SolidWorks"],
+      "repoUrl": "",
+      "reportUrl": ""
+    },
+    {
+      "id": "proj-fsae-motormount",
+      "title": "EV Powertrain Motor Mount Design & Ansys Stress Analysis",
+      "sectionId": "",
+      "folderId": "",
+      "status": "In Progress",
+      "course": "Formula SAE",
+      "term": "September 2026 – PRESENT",
+      "role": "EV Powertrain Team Member",
+      "diagram": "mechanical",
+      "imageData": "",
+      "summary": "Designed a potential motor mount for weight saving and higher structural integrity in SolidWorks, and utilized Ansys to test stress on the motor mount using calculated force and torque values.",
+      "specs": ["Weight Saving Design", "Higher Structural Integrity", "Calculated Force & Torque"],
+      "skills": ["SolidWorks", "Ansys"],
+      "repoUrl": "",
+      "reportUrl": ""
+    },
+    {
+      "id": "proj-fsae-maintenance",
+      "title": "EV Powertrain Drivetrain Maintenance & Sprocket Adapter Prep",
+      "sectionId": "",
+      "folderId": "",
+      "status": "In Progress",
+      "course": "Formula SAE",
+      "term": "September 2026 – PRESENT",
+      "role": "EV Powertrain Team Member",
+      "diagram": "mechanical",
+      "imageData": "",
+      "summary": "Worked with fellow team members to provide maintenance for EV Powertrain, including disassembling sprocket and chain to take measurements for a new sprocket adapter and disassembling the CV axle to regrease the CV joint.",
+      "specs": ["Sprocket & Chain Measurements", "CV Axle & Joint Regreasing"],
+      "skills": ["Power Tools", "Hardware Repair"],
+      "repoUrl": "",
+      "reportUrl": ""
+    }
+  ],
+  "resumeSkills": {
+    "cadFea": ["SolidWorks", "Onshape", "Ansys"],
+    "toolsHardware": [
+      "Circuit Soldering",
+      "Component-Level Electronics Repair",
+      "Power Tools",
+      "Hardware Repair"
+    ],
+    "softOffice": [
+      "Professional environment (Hills of Herat & UConn IT-SLE)",
+      "Microsoft Teams",
+      "Microsoft",
+      "Outlook",
+      "Teamwork",
+      "Communication"
+    ]
+  },
+  "classes": [
+    "Physics I (Mechanics)",
+    "Physics II (E & M)",
+    "Calc I",
+    "Calc II",
+    "Programming for Engineers"
+  ],
+  "clubs": [
+    {
+      "id": "club-fsae",
+      "org": "Formula SAE",
+      "role": "EV Powertrain Team Member",
+      "location": "Storrs, CT",
+      "dates": "September 2026 – PRESENT",
+      "bullets": [
+        {
+          "text": "Utilize SolidWorks to design 3D printed encasings and structures for EV Electrical.",
+          "sub": [
+            "ST-Link Encasing and Lid",
+            "LV-Bridge for Accumulator (carries LV cables over HV)"
+          ]
+        },
+        {
+          "text": "Designed potential motor mount for weight saving and higher structural integrity",
+          "sub": [
+            "Utilized SolidWorks to design motor mount",
+            "Utilized Ansys to test stress on motor mount using calculated force and torque values"
+          ]
+        },
+        {
+          "text": "Work with fellow team members to provide maintenance for EV Powertrain",
+          "sub": [
+            "Disassembled sprocket and chain to take measurements for new sprocket adapter",
+            "Disassembled CV axle to regrease CV joint"
+          ]
+        }
+      ]
+    }
+  ],
+  "workExperience": [
+    {
+      "id": "work-uconn-it",
+      "org": "UConn IT – SLE",
+      "role": "Customer Support Analyst",
+      "category": "Engineering & Technical",
+      "location": "Storrs, CT",
+      "dates": "September 2026 – PRESENT",
+      "bullets": [
+        {
+          "text": "Troubleshoot hardware and software support tickets across 26 university departments via phone, email, and in-person support (contributing to a team queue of ~150 tickets/week).",
+          "sub": [
+            "Diagnose and resolve issues regarding end-user devices, monitors, peripherals, printers, scanners, and software applications.",
+            "Coordinate with customers and department staff via email and phone to follow up on tickets and verify post-deployment setup.",
+            "Assist with organizing and deploying computers and hardware within an environment of 4,000+ Windows devices, alongside Apple, Xerox, and Epson equipment."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work-hills",
+      "org": "Hills of Herat",
+      "role": "Waiter/Server",
+      "category": "Work Experience",
+      "location": "Martinsville, NJ",
+      "dates": "May 2026 – PRESENT",
+      "bullets": [
+        {
+          "text": "Communicated menu options and dietary requirements clearly to kitchen staff to ensure satisfactory service for customers",
+          "sub": []
+        }
+      ]
+    },
+    {
+      "id": "work-bridgewater",
+      "org": "Bridgewater Sports Arena",
+      "role": "Skate Guard",
+      "category": "Work Experience",
+      "location": "Bridgewater, NJ",
+      "dates": "September 2023 – June 2026",
+      "bullets": [
+        {
+          "text": "Enforced facility safety protocols while providing customer service to 100+ ice skaters to maintain safe and satisfactory environment.",
+          "sub": []
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <script src="app.js"></script>
+</body>
+</html>
